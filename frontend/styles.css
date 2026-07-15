@@ -1,0 +1,328 @@
+/* ─── 设计变量 ──────────────────────────────────────────── */
+:root {
+  --bg: #f4f1eb;
+  --paper: #fffdf9;
+  --ink: #1d2926;
+  --muted: #68736d;
+  --line: #dedbd3;
+  --teal: #087f78;
+  --teal-soft: #d9f0eb;
+  --blue: #3568a8;
+  --blue-soft: #e4edf9;
+  --orange: #c86636;
+  --orange-soft: #f8e5d8;
+  --shadow: 0 12px 35px #23332b12;
+}
+
+/* ─── 全局重置 ────────────────────────────────────────── */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at 10% 0, #fff9ef, transparent 34%), var(--bg);
+  color: var(--ink);
+  font: 14px/1.55 ui-sans-serif, "Microsoft YaHei", sans-serif;
+}
+button { font: inherit; cursor: pointer; }
+
+/* ─── 顶栏 ────────────────────────────────────────────── */
+.topbar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--line);
+  background: #fffdf9e8;
+  backdrop-filter: blur(12px);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 18px;
+}
+.mark {
+  width: 30px; height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--teal), #174c4c);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+.project {
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--muted);
+  background: var(--paper);
+}
+.spacer { flex: 1; }
+.health { color: var(--teal); font-size: 12px; }
+.button {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* ─── 三栏布局 ────────────────────────────────────────── */
+.shell {
+  min-height: calc(100vh - 64px);
+  display: grid;
+  grid-template-columns: 235px minmax(500px, 1fr) 330px;
+}
+.sidebar, .context {
+  min-height: 0;
+  overflow: auto;
+  background: #fbfaf6;
+}
+.sidebar { border-right: 1px solid var(--line); padding: 22px 14px; }
+.context { border-left: 1px solid var(--line); padding: 20px; }
+
+/* ─── 左侧导航 ────────────────────────────────────────── */
+.section-label {
+  margin: 16px 9px 7px;
+  color: #9a9c93;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+.section-label:first-child { margin-top: 0; }
+.nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 11px;
+  border-radius: 9px;
+  color: var(--muted);
+  margin: 3px 0;
+}
+.nav.active {
+  background: var(--teal-soft);
+  color: var(--teal);
+  font-weight: 700;
+}
+.history {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px;
+  margin: 7px 0;
+  background: var(--paper);
+}
+.history.active {
+  border-color: #9acfc6;
+  box-shadow: inset 3px 0 var(--teal);
+}
+.history strong, .history small { display: block; }
+.history small { color: var(--muted); font-size: 11px; }
+
+/* ─── 主区域 ──────────────────────────────────────────── */
+.main {
+  min-width: 0;
+  overflow: auto;
+  padding: 28px clamp(22px, 5vw, 72px) 60px;
+}
+.eyebrow {
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: end;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font: 700 clamp(25px, 3vw, 38px)/1.1 Georgia, serif;
+  letter-spacing: -1px;
+  margin: 6px 0;
+}
+.hero p { color: var(--muted); max-width: 650px; margin: 0; }
+
+/* ─── 标签页 ──────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 22px;
+}
+.tab {
+  padding: 10px 2px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.tab.active {
+  color: var(--ink);
+  border-color: var(--teal);
+  font-weight: 700;
+}
+
+/* ─── 阶段时间线 ──────────────────────────────────────── */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.stage {
+  position: relative;
+  padding: 12px 13px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.stage.current { background: var(--teal-soft); border-color: #83c8bb; }
+.stage.done { border-color: #a8d5cc; }
+.stage small { display: block; color: var(--muted); font-size: 11px; }
+.stage b { display: block; margin: 2px 0 4px; }
+
+/* ─── 卡片组件 ────────────────────────────────────────── */
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 18px;
+  margin: 14px 0;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+.card-title h2 { font-size: 15px; margin: 0; }
+.card-title span { margin-left: auto; color: var(--muted); font-size: 12px; }
+
+/* ─── 证据卡片 ────────────────────────────────────────── */
+.evidence {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.evidence-item {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 13px;
+  background: #fffefa;
+}
+.evidence-item p { margin: 8px 0; }
+.evidence-item small { color: var(--muted); font-size: 11px; }
+.type {
+  display: inline-block;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 800;
+}
+.fact { background: var(--teal-soft); color: var(--teal); }
+.calc { background: var(--blue-soft); color: var(--blue); }
+.predict { background: var(--orange-soft); color: var(--orange); }
+
+/* ─── 分子展示 ────────────────────────────────────────── */
+.molecule {
+  display: grid;
+  grid-template-columns: 145px 1fr auto;
+  gap: 16px;
+  align-items: center;
+}
+.mol-shape {
+  height: 88px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #163e3b, #132526);
+  display: grid;
+  place-items: center;
+  color: #81d8ca;
+  font-size: 25px;
+  letter-spacing: 7px;
+}
+.smiles {
+  font: 11px ui-monospace, Consolas, monospace;
+  color: var(--muted);
+  margin: 5px 0 10px;
+}
+.properties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.properties span {
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fffefa;
+}
+.properties b, .properties small { display: block; }
+.properties small { font-size: 10px; color: var(--muted); }
+
+/* ─── 工具日志 ────────────────────────────────────────── */
+.log {
+  font: 11px/1.9 ui-monospace, Consolas, monospace;
+  background: #202b29;
+  color: #d6e9df;
+  padding: 13px;
+  border-radius: 9px;
+}
+.success { color: #8ae2bf; }
+.warning { color: #f6c484; }
+
+/* ─── 右侧上下文栏 ────────────────────────────────────── */
+.context h2 { font-size: 15px; margin: 0 0 14px; }
+.context h3 { font-size: 13px; }
+.context p { font-size: 12px; color: var(--muted); }
+blockquote {
+  border-left: 3px solid var(--teal);
+  padding: 10px 12px;
+  margin: 14px 0;
+  background: var(--teal-soft);
+  font-size: 12px;
+}
+blockquote small { display: block; color: var(--muted); margin-top: 7px; }
+
+/* ─── Toast 提示 ──────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translate(-50%, 10px);
+  opacity: 0;
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 9px;
+  transition: 0.2s;
+  pointer-events: none;
+  font-size: 12px;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ─── 响应式 ──────────────────────────────────────────── */
+@media (max-width: 1050px) {
+  .shell { grid-template-columns: 200px 1fr; }
+  .context { display: none; }
+}
+@media (max-width: 700px) {
+  .topbar { height: 58px; padding: 0 15px; gap: 10px; }
+  .project, .health { display: none; }
+  .shell { display: block; min-height: calc(100vh - 58px); }
+  .sidebar { display: none; }
+  .main { padding: 22px 15px 60px; }
+  .hero { display: block; }
+  .hero .button { margin-top: 15px; }
+  .timeline { grid-template-columns: 1fr 1fr; }
+  .evidence { grid-template-columns: 1fr; }
+  .molecule { grid-template-columns: 1fr; }
+  .mol-shape { height: 70px; }
+}

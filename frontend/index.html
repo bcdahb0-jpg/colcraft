@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ColCraft · Research Run</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <!-- ─── 顶栏 ──────────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="brand"><span class="mark">⌬</span><span>ColCraft</span></div>
+    <div class="project">EGFR 抑制剂 · 课题组 A</div>
+    <div class="spacer"></div>
+    <span id="health" class="health">连接中...</span>
+    <button id="export-top" class="button primary">导出研究包</button>
+  </header>
+
+  <div class="shell">
+    <!-- ─── 左侧栏：项目导航 ───────────────────────────── -->
+    <aside class="sidebar">
+      <div class="section-label">当前课题</div>
+      <div class="nav active">研究运行 <span>3</span></div>
+      <div class="nav">文献库 <span>128</span></div>
+      <div class="nav">分子库 <span>42</span></div>
+      <div class="section-label">运行历史</div>
+      <div class="history active"><strong>BBB 抑制剂证据整理</strong><small>运行中 · 4/5 步</small></div>
+      <div class="history"><strong>EGFR 相关文献综述</strong><small>已完成 · 昨天</small></div>
+      <div class="history"><strong>候选 #2 逆合成</strong><small>待审核 · 2 天前</small></div>
+    </aside>
+
+    <!-- ─── 主内容区 ──────────────────────────────────── -->
+    <main class="main">
+      <div class="eyebrow">Research Run · <span id="run-id">加载中</span></div>
+      <div class="hero">
+        <div><h1 id="run-title">研究运行</h1><p id="question">正在加载运行信息...</p></div>
+        <button id="export-main" class="button primary">导出研究包</button>
+      </div>
+      <div class="tabs"><span class="tab active">运行概览</span><span class="tab">证据表</span><span class="tab">化学对象</span><span class="tab">工具日志</span></div>
+      <div id="timeline" class="timeline"></div>                      <!-- 阶段时间线 -->
+      <section class="card">
+        <div class="card-title"><h2>研究结论</h2><span id="review-count"></span></div>
+        <div id="evidence" class="evidence"></div>                    <!-- 证据卡片 -->
+      </section>
+      <section class="card">
+        <div class="card-title"><h2>结构化化学对象</h2><span>来源已绑定</span></div>
+        <div id="molecules"></div>                                    <!-- 分子列表 -->
+      </section>
+      <section class="card">
+        <div class="card-title"><h2>工具运行记录</h2><span>可重放</span></div>
+        <div id="tools" class="log"></div>                            <!-- 工具日志 -->
+      </section>
+    </main>
+
+    <!-- ─── 右侧栏：当前证据详情 ───────────────────────── -->
+    <aside class="context">
+      <h2>当前证据</h2>
+      <div id="context"></div>
+    </aside>
+  </div>
+
+  <!-- ─── Toast 提示 ──────────────────────────────────── -->
+  <div id="toast" class="toast"></div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
