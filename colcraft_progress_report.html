@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ColCraft 项目进度报告 · 2026-07-18</title>
+<style>
+  :root{
+    --bg:#f4f7f8;--surface:#fff;--ink:#11252d;--muted:#63747a;--line:#dce4e6;
+    --accent:#087f78;--blue:#326a91;--amber:#a56221;--green:#1f8a4c;--red:#a24b4b;
+    --shadow:0 10px 30px rgba(21,50,59,.06);--radius:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:14px/1.6 "Inter","Noto Sans SC","Microsoft YaHei",sans-serif;padding:32px 18px}
+  .wrap{max-width:980px;margin:0 auto}
+  h1{font-size:24px;margin:0 0 4px;letter-spacing:-.3px}
+  .sub{color:var(--muted);margin:0 0 24px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;margin-bottom:20px;box-shadow:var(--shadow)}
+  .card h2{font-size:16px;margin:0 0 14px;display:flex;align-items:center;gap:9px}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:600}
+  .b-done{background:#e7f6ec;color:var(--green)}
+  .b-part{background:#fbf1e4;color:var(--amber)}
+  .b-todo{background:#faeaea;color:var(--red)}
+  .b-run{background:#e4f4f1;color:var(--accent)}
+  /* 进度条 */
+  .meter{background:#eef2f3;border-radius:999px;height:14px;overflow:hidden;margin:6px 0 4px}
+  .meter > span{display:block;height:100%;background:linear-gradient(90deg,#087f78,#41b7aa)}
+  .meter.amber > span{background:linear-gradient(90deg,#a56221,#d4a066)}
+  .pct{font-weight:700;font-size:15px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+  tr:last-child td{border-bottom:0}
+  td .tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap}
+  .t-done{background:#e7f6ec;color:var(--green)}
+  .t-part{background:#fbf1e4;color:var(--amber)}
+  .t-todo{background:#faeaea;color:var(--red)}
+  .muted{color:var(--muted)}
+  .small{font-size:12px;color:var(--muted)}
+  ul{margin:8px 0 0;padding-left:20px}
+  li{margin:5px 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .kpi{background:#f8fafb;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .kpi b{font-size:22px;display:block}
+  code{background:#eef2f3;padding:1px 6px;border-radius:5px;font-size:12px}
+  .flag{background:#faeaea;border:1px solid #f0c4c4;color:#8a3a3a;border-radius:10px;padding:14px 16px;margin-bottom:12px}
+  .flag b{color:var(--red)}
+  @media(max-width:680px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>ColCraft 项目进度报告</h1>
+  <p class="sub">生成日期：2026-07-18 · 检查范围：代码实现 / 文档一致性 / 运行环境 / 版本控制</p>
+
+  <!-- 总体状态 -->
+  <div class="card">
+    <h2><span class="dot" style="background:var(--accent)"></span>总体状态</h2>
+    <p style="margin:0 0 14px">ColCraft 是一个「证据驱动的化学科研工作台」。目前已完成<strong>可直接运行的全栈骨架</strong>：后端 API + SQLite 持久化、前端三栏数据驱动 UI、基础测试均已落地。但<strong>设计文档中描述的真实化学/文献闭环（Milestone 1 及之后）几乎尚未开始</strong>。</p>
+    <div class="grid2">
+      <div class="kpi">
+        <span class="small">按「骨架目标」完成度</span>
+        <b>100%</b>
+        <div class="meter"><span style="width:100%"></span></div>
+        <span class="small">可运行的全栈演示框架已就绪</span>
+      </div>
+      <div class="kpi">
+        <span class="small">按「产品愿景」完成度</span>
+        <b>~15%</b>
+        <div class="meter amber"><span style="width:15%"></span></div>
+        <span class="small">核心功能（检索/RDKit/导出/队列/MCP）未实现</span>
+      </div>
+    </div>
+    <p class="small" style="margin-top:12px">运行验证：<span class="badge b-run">可运行</span> 依赖安装后 <code>pytest</code> 结果 <strong>3 passed / 3</strong>（1 无害 warning）。服务启动方式见 OVERVIEW.md。</p>
+  </div>
+
+  <!-- 开发路线对照 -->
+  <div class="card">
+    <h2><span class="dot" style="background:var(--blue)"></span>开发路线对照（GITHUB_CODEX_GUIDE 推荐顺序）</h2>
+    <table>
+      <thead><tr><th style="width:34px">#</th><th>计划项</th><th style="width:90px">状态</th><th>已实现 / 缺口</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>SQLite 持久化</td><td><span class="tag t-done">已完成</span></td><td>5 张表（projects/runs/evidence/molecules/tool_runs）、外键级联、CRUD、演示数据种子均已落地。</td></tr>
+        <tr><td>2</td><td>Research Run 创建 API</td><td><span class="tag t-todo">未做</span></td><td>仅有读取接口 + export；<strong>没有 POST 创建运行的接口</strong>，运行只能来自种子数据。</td></tr>
+        <tr><td>3</td><td>Run 状态流转</td><td><span class="tag t-part">部分</span></td><td>模型含 <code>queued/running/succeeded/failed/paused</code> 字段，但<strong>无状态机逻辑</strong>，状态只是静态数据。</td></tr>
+        <tr><td>4</td><td>RDKit SMILES 校验/标准化</td><td><span class="tag t-todo">未做</span></td><td>分子区为占位 SVG + 硬编码属性；<strong>未接入真实 RDKit</strong>。</td></tr>
+        <tr><td>5</td><td>文献检索接口</td><td><span class="tag t-todo">未做</span></td><td>无 Semantic Scholar 等真实数据源；证据来自种子数据。</td></tr>
+        <tr><td>6</td><td>Evidence 证据存储</td><td><span class="tag t-done">已完成</span></td><td>Evidence 模型 + SQLite 存储 + 来源/置信度/审核状态完整。</td></tr>
+        <tr><td>7</td><td>Markdown/BibTeX/CSV/SDF 导出</td><td><span class="tag t-todo">未做</span></td><td>export 接口仅返回元信息（演示），<strong>不生成真实文件</strong>。</td></tr>
+        <tr><td>8</td><td>后台任务队列</td><td><span class="tag t-todo">未做</span></td><td>无 Celery/Redis/Temporal，无 SSE/WebSocket 实时状态。</td></tr>
+        <tr><td>9</td><td>MCP 工具适配层</td><td><span class="tag t-todo">未做</span></td><td>ChemMCP 仅在前端显示为「SETUP」占位。</td></tr>
+        <tr><td>10</td><td>Workflow Studio</td><td><span class="tag t-todo">未做</span></td><td>固定模板工作流尚未开始。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Milestone -->
+  <div class="card">
+    <h2><span class="dot" style="background:var(--amber)"></span>Milestone 进度（对照 colcraft_vision.md）</h2>
+    <table>
+      <thead><tr><th>里程碑</th><th style="width:90px">进度</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>M0 数据契约与评测集</td><td><span class="tag t-part">~70%</span></td><td>JSON Schema / Pydantic 模型完整；<strong>20–50 篇黄金评测集未建</strong>。</td></tr>
+        <tr><td>M1 真实文献闭环</td><td><span class="tag t-part">~30%</span></td><td>API 与 UI 框架就绪；缺真实检索/PDF 解析/SSE/导出文件。</td></tr>
+        <tr><td>M2 化学对象与逆合成</td><td><span class="tag t-todo">~10%</span></td><td>仅模型占位，无 RDKit / 逆合成工具接入。</td></tr>
+        <tr><td>M3 固定模板工作流</td><td><span class="tag t-todo">0%</span></td><td>未开始。</td></tr>
+        <tr><td>M4 生成式设计与实验桥接</td><td><span class="tag t-todo">0%</span></td><td>明确延后，需前置闭环有真实用户数据。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 代码质量 -->
+  <div class="card">
+    <h2><span class="dot" style="background:var(--green)"></span>代码质量评估</h2>
+    <div class="grid2">
+      <div>
+        <p style="margin:0 0 6px"><b>后端（app/）</b></p>
+        <ul class="small">
+          <li><code>services.py</code> 的 <code>SQLiteStore</code> 实现规范：建表、级联删除、JSON 字段、seed 逻辑清晰。</li>
+          <li><code>models.py</code> 类型定义完整，覆盖可信度/审核状态模型。</li>
+          <li><code>main.py</code> 路由简洁，含 404 处理与静态托管。</li>
+        </ul>
+      </div>
+      <div>
+        <p style="margin:0 0 6px"><b>前端（frontend/）</b></p>
+        <ul class="small">
+          <li>三栏布局、标签页、运行切换、证据检查器联动、深浅主题均已实现。</li>
+          <li>含 XSS 转义、localStorage 记忆等细节，质量较高。</li>
+          <li>分子结构、检索、导出均为演示交互（toast）。</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small" style="margin-top:10px"><b>测试：</b>3 个用例（health / 运行详情+首页 / export 404）通过，覆盖度偏基础，未覆盖写接口与边界。</p>
+  </div>
+
+  <!-- 风险 -->
+  <div class="card">
+    <h2><span class="dot" style="background:var(--red)"></span>当前风险与待办</h2>
+
+    <div class="flag">
+      <b>⚠ 风险 1：.gitignore 被删除。</b> <code>git status</code> 显示 <code>D .gitignore</code>。没有忽略规则，<code>.venv/</code>、<code>data/</code>、<code>__pycache__/</code> 可能被误提交。GITHUB_CODEX_GUIDE 第 3 节明确要求保留它。建议立即恢复。
+    </div>
+    <div class="flag">
+      <b>⚠ 风险 2：大量改动未提交。</b> 仅有 1 个初始 commit；<code>main.py / services.py / frontend/* / tests</code> 等已修改但全部堆积在工作区，未走「分支 + Draft PR」流程。
+    </div>
+
+    <table>
+      <thead><tr><th style="width:34px">#</th><th>事项</th><th>优先级</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>恢复 <code>.gitignore</code>（排除 .venv / __pycache__ / data / .idea）</td><td><span class="tag t-todo">高</span></td></tr>
+        <tr><td>2</td><td>统一文档：README 写「内存存储」，实际已是 SQLite，需校正</td><td><span class="tag t-part">中</span></td></tr>
+        <tr><td>3</td><td>把已完成骨架提交到 git（建议 <code>feat: scaffold api+ui</code> 分支 + PR）</td><td><span class="tag t-part">中</span></td></tr>
+        <tr><td>4</td><td>下一步功能建议从「创建运行 API + 状态流转」或「真实导出文件」入手（依赖最少、可见度高）</td><td><span class="tag t-done">建议</span></td></tr>
+        <tr><td>5</td><td>补充测试：写接口、404/边界、删除后级联</td><td><span class="tag t-part">低</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="small" style="text-align:center">本报告基于代码静态分析 + 依赖安装后实跑测试生成，未修改任何项目源码。</p>
+
+</div>
+</body>
+</html>

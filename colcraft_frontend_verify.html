@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ColCraft 前端 React 化重写 · 验证报告</title>
+<style>
+  :root { --bg:#f7f8fa; --card:#fff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+          --ok:#16a34a; --okbg:#dcfce7; --warn:#d97706; --warnbg:#fef3c7; --blue:#2563eb; --bluebg:#dbeafe; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:980px; margin:0 auto; padding:32px 20px 56px; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  h2 { font-size:18px; margin:34px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  .sub { color:var(--muted); margin:0 0 18px; }
+  .banner { padding:14px 16px; border-radius:10px; background:var(--okbg); color:#14532d; font-weight:600; display:flex; gap:10px; align-items:center; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:14px 0; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .stat b { display:block; font-size:22px; }
+  .stat span { color:var(--muted); font-size:13px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:8px 0; }
+  th,td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); font-size:14px; }
+  th { background:#f1f5f9; font-weight:600; }
+  tr:last-child td { border-bottom:none; }
+  code { background:#f1f5f9; padding:1px 6px; border-radius:5px; font-family:ui-monospace,Consolas,monospace; font-size:13px; }
+  .pill { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:600; }
+  .pill.ok { background:var(--okbg); color:#14532d; }
+  .pill.warn { background:var(--warnbg); color:#92400e; }
+  .pill.blue { background:var(--bluebg); color:#1e40af; }
+  .note { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--warn); border-radius:8px; padding:12px 16px; margin:10px 0; }
+  .note.blue { border-left-color:var(--blue); }
+  .filelist { font-family:ui-monospace,Consolas,monospace; font-size:13px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; white-space:pre; overflow-x:auto; color:#334155; }
+  footer { color:var(--muted); font-size:13px; margin-top:30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ColCraft 前端 React 化重写 · 验证报告</h1>
+  <p class="sub">日期 2026-07-18 · 技术栈：Vite + React 19 + TypeScript + Tailwind v4 + React Flow + 3Dmol.js</p>
+
+  <div class="banner">✅ 整体结论：构建通过、运行时验证全部 200、静态资源有真实体积，前端已可按方案落地运行</div>
+
+  <div class="grid">
+    <div class="stat"><b>3/3</b><span>npm 构建阶段全部通过</span></div>
+    <div class="stat"><b>0</b><span>TypeScript 类型错误</span></div>
+    <div class="stat"><b>6/6</b><span>运行端点 HTTP 200</span></div>
+    <div class="stat"><b>1</b><span>修复的关键挂载 Bug</span></div>
+  </div>
+
+  <h2>1. 构建验证（<code>npm install</code> → <code>npm run build</code>）</h2>
+  <table>
+    <thead><tr><th>阶段</th><th>命令</th><th>结果</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>依赖安装</td><td><code>npm install</code></td><td><span class="pill ok">通过</span></td><td>139 个包，0 漏洞</td></tr>
+      <tr><td>类型检查</td><td><code>tsc --noEmit</code></td><td><span class="pill ok">通过</span></td><td>零类型错误（strict 模式）</td></tr>
+      <tr><td>生产构建</td><td><code>vite build</code></td><td><span class="pill ok">通过</span></td><td>216 模块，3.52s 完成</td></tr>
+      <tr><td>产物 JS</td><td><code>dist/assets/index-*.js</code></td><td><span class="pill ok">364 KB</span></td><td>gzip 116.94 KB</td></tr>
+      <tr><td>产物 CSS</td><td><code>dist/assets/index-*.css</code></td><td><span class="pill ok">29.6 KB</span></td><td>gzip 6.41 KB</td></tr>
+      <tr><td>产物 3Dmol</td><td><code>dist/assets/3Dmol-*.js</code></td><td><span class="pill warn">588 KB</span></td><td>gzip 169.83 KB（见§4 警告）</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. 运行验证（FastAPI 同源托管 React 产物）</h2>
+  <p class="sub">启动 <code>uvicorn app.main:app</code>，逐个请求实测（内存请求，非文件落盘）：</p>
+  <table>
+    <thead><tr><th>端点</th><th>HTTP</th><th>Content-Type</th><th>体积</th></tr></thead>
+    <tbody>
+      <tr><td><code>/</code></td><td><span class="pill ok">200</span></td><td>text/html</td><td>527 B</td></tr>
+      <tr><td><code>/assets/index-*.js</code></td><td><span class="pill ok">200</span></td><td>text/javascript</td><td>364,402 B</td></tr>
+      <tr><td><code>/assets/index-*.css</code></td><td><span class="pill ok">200</span></td><td>text/css</td><td>29,600 B</td></tr>
+      <tr><td><code>/assets/3Dmol-*.js</code></td><td><span class="pill ok">200</span></td><td>text/javascript</td><td>588,284 B</td></tr>
+      <tr><td><code>/api/health</code></td><td><span class="pill ok">200</span></td><td>application/json</td><td>58 B</td></tr>
+      <tr><td><code>/api/runs</code></td><td><span class="pill ok">200</span></td><td>application/json</td><td>5,113 B（真实数据）</td></tr>
+    </tbody>
+  </table>
+  <div class="note">此前用 <code>curl -o /dev/null</code> 探测时显示资源体积为 0 B，是沙箱拦截 <code>/dev/null</code> 造成的误报；改用内存请求后确认 JS/CSS 均有真实体积，<b>页面不会白屏</b>。</div>
+
+  <h2>3. 修复的关键 Bug：静态托管挂载路径</h2>
+  <div class="note blue">
+    <b>问题：</b>原 <code>app/main.py</code> 将 <code>/assets</code> 挂载到 <code>DIST_DIR</code>（即 <code>frontend/dist</code> 根目录）。但 Vite 产物位于 <code>frontend/dist/assets/</code> 下，浏览器请求的 <code>/assets/index-*.js</code> 会去找 <code>dist/index-*.js</code>（不存在）→ 全部 404、白屏。<br>
+    <b>修复：</b>改为 <code>app.mount("/assets", StaticFiles(directory=DIST_DIR / "assets"), ...)</code>，使 <code>/assets</code> 正确映射到 <code>frontend/dist/assets/</code>。同时删除未使用的 <code>FRONTEND_DIR</code>，保留 <code>DIST_DIR</code>，<code>GET "/"</code> 返回 <code>dist/index.html</code>。
+  </div>
+
+  <h2>4. 非阻塞警告与后续建议</h2>
+  <table>
+    <thead><tr><th>项</th><th>级别</th><th>说明 / 建议</th></tr></thead>
+    <tbody>
+      <tr><td>3Dmol 使用 <code>eval</code></td><td><span class="pill warn">警告</span></td><td>来自 3Dmol 第三方库内部，非本项目代码；压缩时仅作提示，不影响运行。</td></tr>
+      <tr><td>3Dmol chunk 588 KB</td><td><span class="pill warn">警告</span></td><td>超过 500 KB 阈值。<b>建议</b>：将 <code>MoleculeViewer</code> 改用动态 <code>import()</code> 懒加载，做代码分割，避免首屏加载 588 KB。</td></tr>
+      <tr><td>后端仍为只读 API</td><td><span class="pill blue">提示</span></td><td>React Flow 工作流画布与 3Dmol 分子可视化目前由演示 / 现有数据驱动；真实化学校验、文献检索、导出文件需后端实现对应能力后接入。</td></tr>
+      <tr><td>无 SPA fallback</td><td><span class="pill blue">提示</span></td><td>当前前端用内部 state 切换视图（无 URL 路由），<code>mount("/assets")</code> 足够；若引入客户端路由，需补充根路由 fallback 到 <code>index.html</code>。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. 产出文件清单</h2>
+  <div class="filelist">frontend/
+├── legacy/                 # 原 Vanilla 实现备份 (index.html, app.js, styles.css)
+├── dist/                   # vite build 产物（已验证可托管）
+├── src/
+│   ├── main.tsx, index.css
+│   ├── types.ts, api.ts, constants.ts, 3dmol.d.ts
+│   ├── hooks/useTheme.ts
+│   ├── lib/cn.ts
+│   ├── components/ui/      # Button/Card/Badge/Tabs/Toast
+│   └── components/         # Topbar/Sidebar/RunView/Pipeline/EvidenceList/ToolLogs/Inspector/MoleculeViewer(3Dmol)/WorkflowCanvas(React Flow)
+├── package.json, vite.config.ts, tsconfig.json, tsconfig.node.json, index.html
+app/main.py                 # 静态托管已修正为指向 frontend/dist/assets</div>
+
+  <footer>由 WorkBuddy 执行验证 · 仅检查与修复配置类问题，未改动业务代码逻辑。</footer>
+</div>
+</body>
+</html>

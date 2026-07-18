@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ColCraft · 证据驱动的化学科研工作台</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- ─── 顶栏 ─────────────────────────────────────── -->
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>ColCraft</span></div>
+      <button class="project-switch" id="project-switch" onclick="toast('项目切换器已打开')">
+        <strong id="project-name">加载中…</strong>
+        <span class="project-id mono" id="project-id">PROJECT</span>
+        <svg class="icon" viewBox="0 0 24 24"><path d="m9 10 3 3 3-3"/></svg>
+      </button>
+      <div class="top-spacer"></div>
+      <div class="top-actions">
+        <div class="system-status"><span class="pulse"></span><span id="system-text">工具状态检测中</span><span class="mono" id="system-count">0 / 0</span></div>
+        <button class="icon-btn" title="搜索" onclick="toast('全局搜索 · 快捷键 ⌘K')"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+        <button class="icon-btn" title="切换主题" onclick="toggleTheme()"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg></button>
+        <button class="icon-btn" title="通知" onclick="toast('暂无新通知')"><svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- ─── 左侧栏 ─────────────────────────────────── -->
+      <aside class="sidebar">
+        <div class="side-label">Workspace</div>
+        <button class="nav-item active"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 16l3-4 3 2 5-7"/></svg>研究运行<span class="nav-count" id="nav-runs">00</span></button>
+        <button class="nav-item" onclick="toast('文献库 · 128 篇')"><svg class="icon" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M8 17h11M9 8h6M9 12h5"/></svg>文献库<span class="nav-count">128</span></button>
+        <button class="nav-item" onclick="toast('分子库 · 42 个对象')"><svg class="icon" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="m8 11 8-4M8 13l8 4"/></svg>分子库<span class="nav-count">42</span></button>
+        <button class="nav-item" onclick="toast('已生成 7 个研究包')"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>导出记录<span class="nav-count">07</span></button>
+
+        <div class="side-label">Recent runs</div>
+        <div id="recent-runs"><!-- JS 注入运行历史 --></div>
+
+        <div class="side-label">Connections</div>
+        <div id="connections"><!-- JS 注入工具连接状态 --></div>
+      </aside>
+
+      <!-- ─── 主内容区 ───────────────────────────────── -->
+      <main class="main">
+        <div class="main-inner">
+          <div class="run-kicker" id="run-kicker">RESEARCH RUN / —</div>
+          <section class="hero">
+            <div>
+              <h1 id="run-title">研究运行</h1>
+              <p id="run-desc">正在加载运行信息…</p>
+            </div>
+            <div class="hero-actions">
+              <button class="btn" onclick="pauseRun()"><svg class="icon" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>暂停</button>
+              <button class="btn primary" onclick="exportRun()"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>导出研究包</button>
+            </div>
+          </section>
+
+          <nav class="tabs" aria-label="研究视图">
+            <button class="tab active" data-tab="overview">运行概览</button>
+            <button class="tab" data-tab="evidence">证据表<sup id="tab-ev-count">0</sup></button>
+            <button class="tab" data-tab="molecules">化学对象<sup id="tab-mol-count">0</sup></button>
+            <button class="tab" data-tab="logs">工具日志</button>
+          </nav>
+
+          <!-- 概览面板 -->
+          <div class="tab-panel active" id="overview">
+            <section class="pipeline" id="pipeline"><!-- JS 注入阶段流程 --></section>
+
+            <section class="section-card" id="claims">
+              <header class="section-head"><span class="section-index">01</span><h2>研究结论</h2><span class="section-note mono" id="claims-note">0 CLAIMS</span></header>
+              <div class="claim-list" id="claim-list"><!-- JS 注入证据卡片 --></div>
+              <footer class="card-footer" id="claims-footer"></footer>
+            </section>
+
+            <section class="section-card" id="molecule-card">
+              <header class="section-head"><span class="section-index">02</span><h2>结构化化学对象</h2><span class="section-note mono" id="mol-note">NO OBJECT</span></header>
+              <div class="molecule-wrap" id="molecule-wrap"><!-- JS 注入分子 --></div>
+              <footer class="card-footer" id="mol-footer"></footer>
+            </section>
+
+            <section class="section-card">
+              <header class="section-head"><span class="section-index">03</span><h2>工具运行记录</h2><span class="section-note mono">REPRODUCIBLE · ENV LOCKED</span></header>
+              <div class="log" id="log-overview"><!-- JS 注入工具日志 --></div>
+            </section>
+          </div>
+
+          <!-- 证据表面板 -->
+          <div class="tab-panel" id="evidence">
+            <section class="section-card">
+              <header class="section-head"><span class="section-index">E</span><h2>全部证据</h2><span class="section-note mono" id="evidence-note">0 RECORDS</span></header>
+              <div class="claim-list" id="evidence-full"><!-- JS 注入 --></div>
+            </section>
+          </div>
+
+          <!-- 化学对象面板 -->
+          <div class="tab-panel" id="molecules">
+            <section class="section-card">
+              <header class="section-head"><span class="section-index">M</span><h2>化学对象库</h2><span class="section-note mono" id="molecules-note">0 OBJECTS</span></header>
+              <div id="molecules-full" style="padding:42px;text-align:center;color:var(--muted)">暂无结构化分子对象。</div>
+            </section>
+          </div>
+
+          <!-- 工具日志面板 -->
+          <div class="tab-panel" id="logs">
+            <section class="section-card">
+              <header class="section-head"><span class="section-index">L</span><h2>完整工具日志</h2><span class="section-note mono" id="logs-note">0 TOOL RUNS</span></header>
+              <div class="log" id="log-full"><!-- JS 注入 --></div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <!-- ─── 右侧栏：证据检查器 ─────────────────────── -->
+      <aside class="right-panel">
+        <header class="right-header">
+          <h3>证据检查器</h3>
+          <button class="icon-btn" title="关闭" onclick="toast('检查器保持固定显示')"><svg class="icon" viewBox="0 0 24 24"><path d="m8 8 8 8m0-8-8 8"/></svg></button>
+        </header>
+
+        <section class="aside-section">
+          <div class="aside-eyebrow" id="inspector-eyebrow">SELECTED SOURCE / 01</div>
+          <h4 class="paper-title" id="inspector-title">尚未选择证据</h4>
+          <div class="paper-meta" id="inspector-meta">点击下方任意结论以查看来源</div>
+          <blockquote class="quote" id="inspector-quote">—<small id="inspector-locator">—</small></blockquote>
+          <button class="btn small" style="margin-top:12px" onclick="copyBibtex()">复制 BibTeX</button>
+        </section>
+
+        <section class="aside-section">
+          <div class="aside-eyebrow">REVIEW NOTICE</div>
+          <div class="notice-block" id="review-notice">等待运行数据…</div>
+          <div class="legend">
+            <div class="legend-row"><span class="legend-swatch" style="background:var(--accent)"></span>文献事实</div>
+            <div class="legend-row"><span class="legend-swatch" style="background:var(--blue)"></span>工具计算</div>
+            <div class="legend-row"><span class="legend-swatch" style="background:var(--amber)"></span>模型预测</div>
+          </div>
+        </section>
+
+        <section class="aside-section">
+          <div class="aside-eyebrow">RECOMMENDED NEXT</div>
+          <p class="next-step" id="next-step">确认结构后，可将候选交给逆合成工具。结果会作为独立 ToolRun 保存，不覆盖当前证据。</p>
+          <button class="btn primary" style="width:100%" onclick="toast('已创建逆合成任务草稿 · 等待 ChemMCP 配置')">创建逆合成草稿</button>
+        </section>
+
+        <section class="aside-section">
+          <div class="aside-eyebrow">RUN METADATA</div>
+          <div class="meta-grid" id="run-meta">
+            <span>创建者</span><span>RESEARCHER A</span>
+            <span>工具版本</span><span>LOCKED</span>
+            <span>证据覆盖率</span><span id="meta-coverage">—</span>
+            <span>预计费用</span><span>LOW</span>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ColCraft 项目进度看板（更新 · 2026-07-18）</title>
+<style>
+  :root { --bg:#f7f8fa; --card:#fff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+          --ok:#16a34a; --okbg:#dcfce7; --warn:#d97706; --warnbg:#fef3c7; --blue:#2563eb; --bluebg:#dbeafe; --red:#dc2626; --redbg:#fee2e2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:1000px; margin:0 auto; padding:32px 20px 56px; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  h2 { font-size:18px; margin:32px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  .sub { color:var(--muted); margin:0 0 18px; }
+  .banner { padding:14px 16px; border-radius:10px; background:var(--bluebg); color:#1e3a8a; font-weight:600; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin:14px 0; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .stat b { display:block; font-size:22px; }
+  .stat span { color:var(--muted); font-size:13px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:8px 0; }
+  th,td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); font-size:14px; vertical-align:top; }
+  th { background:#f1f5f9; font-weight:600; }
+  tr:last-child td { border-bottom:none; }
+  code { background:#f1f5f9; padding:1px 6px; border-radius:5px; font-family:ui-monospace,Consolas,monospace; font-size:13px; }
+  .pill { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:600; }
+  .pill.ok { background:var(--okbg); color:#14532d; }
+  .pill.warn { background:var(--warnbg); color:#92400e; }
+  .pill.blue { background:var(--bluebg); color:#1e40af; }
+  .pill.red { background:var(--redbg); color:#7f1d1d; }
+  .note { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--red); border-radius:8px; padding:12px 16px; margin:10px 0; }
+  .note.warn { border-left-color:var(--warn); }
+  .note.blue { border-left-color:var(--blue); }
+  footer { color:var(--muted); font-size:13px; margin-top:30px; }
+  .bar { height:8px; border-radius:999px; background:#e5e7eb; overflow:hidden; margin-top:6px; }
+  .bar > i { display:block; height:100%; background:var(--blue); }
+  .bar.ok > i { background:var(--ok); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ColCraft 项目进度看板</h1>
+  <p class="sub">更新于 2026-07-18 · 相对首次检查，本次含「前端 React 化重写」完成后的最新状态</p>
+
+  <div class="banner">📌 总体：全栈骨架已就绪且可运行；前端已修正为正式方案（React/TS/React Flow/3Dmol）。核心研究能力（真实化学/文献闭环）仍基本空白。</div>
+
+  <div class="grid">
+    <div class="stat"><b>100%</b><span>骨架层完成度</span></div>
+    <div class="stat"><b>≈20%</b><span>产品愿景完成度</span></div>
+    <div class="stat"><b>3/3</b><span>后端测试通过</span></div>
+    <div class="stat"><b>0</b><span>前端类型错误</span></div>
+    <div class="stat"><b>1</b><span>git commit（改动堆积）</span></div>
+  </div>
+
+  <h2>1. 总体状态</h2>
+  <p><b>骨架层（≈100%）</b>：后端 SQLite 持久化（5 表 + CRUD + 级联 + seed）、完整 REST API、Pydantic 模型、3 个基础测试，以及本次完成的 React + TypeScript + React Flow + 3Dmol.js 前端与同源静态托管，均已落地并验证可运行。</p>
+  <p><b>产品愿景（≈20%）</b>：设计文档（<code>colcraft_vision.md</code>）描述的核心科研闭环——真实化学校验、文献检索、证据合成、导出、Workflow Studio——几乎尚未动手。前端画布与 3D 可视化目前由演示/既有数据驱动。</p>
+  <div class="bar ok"><i style="width:100%"></i></div><div class="sub" style="margin-top:2px">骨架层进度</div>
+  <div class="bar"><i style="width:20%"></i></div><div class="sub" style="margin-top:2px">产品愿景进度</div>
+
+  <h2>2. 开发路线对照（GITHUB_CODEX_GUIDE 10 步）</h2>
+  <table>
+    <thead><tr><th>步</th><th>内容</th><th>状态</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>①</td><td>SQLite 持久化</td><td><span class="pill ok">完成</span></td><td>5 张表 + CRUD + 级联 + seed</td></tr>
+      <tr><td>②</td><td>创建运行 API（POST）</td><td><span class="pill red">未做</span></td><td>仅有 GET /api/runs 读取</td></tr>
+      <tr><td>③</td><td>Run 状态流转</td><td><span class="pill warn">部分</span></td><td>仅模型字段，无状态机逻辑</td></tr>
+      <tr><td>④</td><td>RDKit 结构校验</td><td><span class="pill red">未做</span></td><td>化学校验未接入</td></tr>
+      <tr><td>⑤</td><td>文献检索</td><td><span class="pill red">未做</span></td><td>检索接口未实现</td></tr>
+      <tr><td>⑥</td><td>Evidence 证据存储</td><td><span class="pill ok">完成</span></td><td>证据 CRUD + 置信度 + 来源</td></tr>
+      <tr><td>⑦</td><td>真实导出文件</td><td><span class="pill red">未做</span></td><td>导出按钮目前为演示交互</td></tr>
+      <tr><td>⑧</td><td>后台任务队列</td><td><span class="pill red">未做</span></td><td>同步处理，无队列</td></tr>
+      <tr><td>⑨</td><td>MCP 适配层</td><td><span class="pill red">未做</span></td><td>未实现</td></tr>
+      <tr><td>⑩</td><td>Workflow Studio</td><td><span class="pill warn">前置</span></td><td>React Flow 画布已可视化，真实编排未接</td></tr>
+      <tr><td>★</td><td>前端框架（修正偏离）</td><td><span class="pill ok">完成</span></td><td>按 vision 第157行：React/TS/React Flow/3Dmol，本次重写并验证</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. 本次新增：前端 React 化（已完成并验证）</h2>
+  <table>
+    <thead><tr><th>验证项</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td>依赖安装 <code>npm install</code></td><td><span class="pill ok">139 包 · 0 漏洞</span></td></tr>
+      <tr><td>类型检查 <code>tsc --noEmit</code></td><td><span class="pill ok">0 错误</span></td></tr>
+      <tr><td>生产构建 <code>vite build</code></td><td><span class="pill ok">216 模块 · 成功</span></td></tr>
+      <tr><td>运行验证 <code>uvicorn</code> 实测</td><td><span class="pill ok">6/6 端点 HTTP 200</span>（HTML 527B / JS 364KB / CSS 29.6KB / 3Dmol 588KB / API 正常）</td></tr>
+      <tr><td>修复挂载 Bug</td><td><span class="pill ok">已修</span> <code>/assets</code> 指向 <code>frontend/dist/assets</code>，消除白屏隐患</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. 代码质量</h2>
+  <table>
+    <thead><tr><th>维度</th><th>状态</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>后端测试</td><td><span class="pill ok">3/3 通过</span></td><td>仅 1 个 httpx 弃用警告（无害）</td></tr>
+      <tr><td>前端类型</td><td><span class="pill ok">strict 0 错误</span></td><td>TypeScript 严格模式</td></tr>
+      <tr><td>前端构建</td><td><span class="pill ok">通过</span></td><td>产物已生成 <code>frontend/dist/</code></td></tr>
+      <tr><td>XSS 防护</td><td><span class="pill ok">已做</span></td><td>渲染统一转义；API 走 Pydantic 校验</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. 当前风险与待办</h2>
+  <div class="note">
+    <b>⚠️ 风险升级：</b>当前分支为 <code>codex/add-sqlite</code>，仅有 1 个初始 commit，所有改动（含 <code>frontend/node_modules/</code>、<code>.venv/</code>、<code>data/</code>、<code>frontend/dist/</code>、<code>__pycache__/</code>、<code>.idea/</code>、<code>.workbuddy/</code>）均未提交且 <b><code>.gitignore</code> 仍被删除</b>。一旦误提交，仓库将被巨型依赖与本地数据污染。
+  </div>
+  <table>
+    <thead><tr><th>优先级</th><th>事项</th><th>建议</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill red">高</span></td><td>恢复 <code>.gitignore</code></td><td>忽略 .venv/、node_modules/、dist/、data/、__pycache__/、.idea/、.workbuddy/</td></tr>
+      <tr><td><span class="pill red">高</span></td><td>提交已有成果</td><td>将骨架 + React 前端提交到 <code>codex/add-sqlite</code> 分支（或按指南走 Draft PR）</td></tr>
+      <tr><td><span class="pill warn">中</span></td><td>校正 README</td><td>仍写「内存存储」，实际已是 SQLite（OVERVIEW 准确）</td></tr>
+      <tr><td><span class="pill warn">中</span></td><td>3Dmol 懒加载</td><td>588KB chunk 改为动态 import，优化首屏</td></tr>
+      <tr><td><span class="pill blue">低</span></td><td>接入真实能力</td><td>后端实现 ②④⑤⑦⑧⑨ 后，前端画布/3D/导出接真实数据</td></tr>
+    </tbody>
+  </table>
+
+  <h2>6. 交付物</h2>
+  <div class="filelist" style="font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;white-space:pre;overflow-x:auto;color:#334155">
+colcraft_progress_report.html     # 首次检查看板（前端 Vanilla 状态）
+colcraft_frontend_verify.html     # 前端 React 化验证报告
+colcraft_progress_v2.html         # 本看板（最新综合进度）
+frontend/                         # React + TS 前端（含 dist/ 构建产物）
+app/main.py                       # 静态托管已修正
+  </div>
+
+  <footer>由 WorkBuddy 执行 · 仅检查与配置修复，未改动业务代码逻辑。</footer>
+</div>
+</body>
+</html>

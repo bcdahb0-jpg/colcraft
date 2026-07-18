@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  background: #f4f7f8;
+  color: #11252d;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.dark body {
+  background: #0b161a;
+  color: #e6eef0;
+}
+
+/* 等宽字体（ID / SMILES / DOI 等） */
+.mono {
+  font-family: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
+  font-size: 0.85em;
+}
+
+/* 滚动条（轻量） */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 140, 145, 0.4) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(120, 140, 145, 0.4);
+  border-radius: 999px;
+}
+
+/* React Flow 画布在浅色下的微调 */
+.react-flow__attribution {
+  display: none;
+}

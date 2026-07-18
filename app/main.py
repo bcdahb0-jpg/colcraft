@@ -5,16 +5,16 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .models import ExportResponse
-from .services import InMemoryStore
+from .services import SQLiteStore
 
 
 # ── 路径与初始化 ──────────────────────────────────────────────
 ROOT = Path(__file__).resolve().parent.parent      # 项目根目录
-FRONTEND_DIR = ROOT / "frontend"                    # 前端静态文件目录
+DIST_DIR = ROOT / "frontend" / "dist"               # Vite 构建产物 (React 前端)
 
 app = FastAPI(title="ColCraft API", version="0.1.0")
-store = InMemoryStore()                             # 内存数据层（可替换为数据库）
-app.mount("/assets", StaticFiles(directory=FRONTEND_DIR), name="assets")
+store = SQLiteStore()                               # SQLite 持久化数据层
+app.mount("/assets", StaticFiles(directory=DIST_DIR / "assets"), name="assets")
 
 
 # ── 页面路由 ──────────────────────────────────────────────────
@@ -22,7 +22,7 @@ app.mount("/assets", StaticFiles(directory=FRONTEND_DIR), name="assets")
 @app.get("/", include_in_schema=False)
 def index() -> FileResponse:
     """返回前端首页 (index.html)。"""
-    return FileResponse(FRONTEND_DIR / "index.html")
+    return FileResponse(DIST_DIR / "index.html")
 
 
 # ── API 路由 ──────────────────────────────────────────────────
@@ -37,6 +37,12 @@ def health() -> dict[str, str]:
 def projects():
     """获取所有项目列表。"""
     return store.list_projects()
+
+
+@app.get("/api/runs")
+def runs():
+    """获取全部研究运行（用于左侧运行历史列表）。"""
+    return list(store.runs.values())
 
 
 @app.get("/api/projects/{project_id}/runs")
